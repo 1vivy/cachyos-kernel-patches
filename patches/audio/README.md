@@ -9,6 +9,8 @@ This patch targets only:
 - Codec: Realtek ALC1220 (`10ec:1220`)
 - PCI subsystem: `1458:a0d5`
 - Target source: CachyOS `7.1.4-2`
+- Source archive SHA-256:
+  `64e62a8f45ad45b29f4c10c72f1fd9f38a28870f7b4002557691b5502386b77b`
 
 The board reuses an ID assigned to the existing Gigabyte X570/X570S fixup.
 That fixup forces front pin `0x14` and rear pin `0x1b` through mixer `0x0c`
@@ -21,8 +23,9 @@ enables the generic independent-headphone path.
 
 ## Verification status
 
-- Source regression: passed against CachyOS `7.1.4-2`.
-- Patch application: clean replay against CachyOS `7.1.4-2`.
+- Source regression: passed against the CachyOS `7.1.4-2` archive identified
+  above.
+- Patch application: clean reverse/apply replay against that archive.
 - Patched object compilation: passed with Clang `22.1.8` and LLD.
 - Realtek module object link: passed for `snd-hda-codec-alc882.o`.
 - Final `.ko` modpost: not claimed; a partial source build has no full-kernel
