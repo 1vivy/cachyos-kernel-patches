@@ -1,11 +1,13 @@
-# KVM Patch Corpus Index
+# Patch Catalog Index
 
 **Review date:** 2026-07-21
 **Repository license:** GPL-2.0-only. Third-party excluded material retains its own license.
 
-Retained compatibility references live in [`patches/kvm/`](kvm/). Excluded
-material is stored in [`patches/excluded-stealth/`](excluded-stealth/) for
-audit provenance only.
+The exact-board audio patch lives in [`patches/audio/`](audio/). Desktop
+dispositions live in [`patches/desktop/`](desktop/), with detailed MT7927 and
+SuperIO notes under [`patches/networking/`](networking/) and
+[`patches/superio/`](superio/). KVM references live in [`patches/kvm/`](kvm/).
+Excluded material remains in [`patches/excluded-stealth/`](excluded-stealth/).
 
 ---
 
@@ -16,6 +18,21 @@ audit provenance only.
 | Green | Trusted/retained source class. Not proof that any change is applied to the current kernel. |
 | Yellow | Reference or review item. Not ready for direct inclusion. |
 | Red | Excluded stealth/anti-detection source. Stored for audit reference only; never for inclusion. |
+
+## Desktop baseline
+
+| Area | Status | Kernel Manager action |
+|------|--------|-----------------------|
+| X870E ALC1220 independent outputs | Yellow: cleanly applies and patched object compiles; full package and reboot validation not performed | Add the single patch from [`audio/`](audio/) only after reviewing its status |
+| MT7927 Wi-Fi on Linux 7.1 | DKMS | Keep `mediatek-mt7927-dkms`; add no kernel patch |
+| MT7927 Bluetooth | In-tree driver plus external firmware | Add no kernel patch |
+| IT8696E / IT87952 | DKMS | Keep `it87-dkms-git`; add no kernel patch |
+| RTL8127 / RTL8126 | In-tree `r8169` | Add no patch or competing DKMS module |
+| OpenRGB | Userspace | Add no kernel patch |
+| Ryzen X3D, USB4, IOMMU | In-tree | Add no kernel patch |
+
+The conservative configuration and mutual-exclusion rules are documented in
+[`desktop/README.md`](desktop/README.md).
 
 ---
 
