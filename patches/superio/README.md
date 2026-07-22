@@ -1,6 +1,6 @@
 # SuperIO and Platform Devices
 
-**Runtime:** linux-cachyos 7.1.4-1  
+**Runtime:** linux-cachyos 7.1.4-1
 **Source:** linux-cachyos 7.1.4-2
 
 ---
@@ -9,7 +9,7 @@
 
 These chips are working via DKMS. No kernel patch is needed or authored.
 
-**Current DKMS package:** `it87-dkms-git 332.20f2f2f`  
+**Current DKMS package:** `it87-dkms-git 332.20f2f2f`
 Upstream: https://github.com/frankcrawford/it87
 
 ### Resource conflict handling
