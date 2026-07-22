@@ -92,8 +92,12 @@ def main(argv: list[str]) -> int:
         "alc882.c: Gigabyte X570S Aorus Master stays mapped to ALC1220_FIXUP_GB_X570",
     )
     require(
-        re.search(r"static const hda_nid_t preferred_pairs\[\] = \{ 0x14, 0x0c, 0x1b, 0x0d, 0 \};", alc882) is not None,
-        "alc882.c: preferred_dacs sequence is {0x14,0x0c,0x1b,0x0d,0}",
+        re.search(r"static const hda_nid_t preferred_pairs\[\] = \{ 0x14, 0x02, 0x1b, 0x03, 0 \};", alc882) is not None,
+        "alc882.c: preferred_dacs sequence is {0x14,0x02,0x1b,0x03,0}",
+    )
+    require(
+        re.search(r"preferred_pairs\[\] = \{[^}]*0x0[cd]", alc882) is None,
+        "alc882.c: preferred_dacs contains converter NIDs, not mixer NIDs",
     )
     require(
         re.search(r"if \(action == HDA_FIXUP_ACT_PRE_PROBE\) \{ .*?snd_hda_override_conn_list\(codec, 0x14, ARRAY_SIZE\(conn1\), conn1\);", alc882)

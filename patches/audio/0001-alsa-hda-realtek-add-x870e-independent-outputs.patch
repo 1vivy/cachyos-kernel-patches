@@ -42,7 +42,7 @@ index 529fecd..9728233 100644
  {
  	static const hda_nid_t conn1[] = { 0x0c };
 +	static const hda_nid_t preferred_pairs[] = {
-+		0x14, 0x0c, 0x1b, 0x0d, 0
++		0x14, 0x02, 0x1b, 0x03, 0
 +	};
  	static const struct coef_fw gb_x570_coefs[] = {
  		WRITE_COEF(0x07, 0x03c0),
