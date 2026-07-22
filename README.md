@@ -1,17 +1,20 @@
-# cachyos-kernel-patches
+# CachyOS kernel patches
 
-A personal collection of custom Linux kernel patches intended for use with
-CachyOS. Currently focused on:
+A hardware-focused collection of Linux kernel patches and source-pinned
+compatibility notes for CachyOS. Current areas are:
 
 - Gigabyte X870E AORUS MASTER X3D ICE platform support
-- HDA audio fixes and quirks
+- An exact-board ALC1220 independent-output fix
 - Carefully vetted KVM compatibility improvements
+- Desktop component dispositions that prevent duplicate DKMS/in-tree patches
 
 ## Status
 
-No active patch is currently published for general use. Each candidate must
-be reviewed against the target kernel version before application. What works
-on one kernel release may not apply cleanly, or may be superseded, on another.
+The ALC1220 patch cleanly applies to CachyOS 7.1.4-2 and its changed object
+compiles through kbuild with Clang. It has not been packaged, installed, or
+runtime-validated because that requires a full build and booting the patched
+kernel. Every patch must be reviewed against the selected target source before
+application.
 
 ## Layout
 
@@ -19,6 +22,11 @@ The current catalog is organized as:
 
     patches/
       INDEX.md
+      audio/
+        0001-alsa-hda-realtek-add-x870e-independent-outputs.patch
+      desktop/
+      networking/mt7927/
+      superio/
       kvm/
         builder-candidates.md
         userspace-references.md
@@ -26,8 +34,9 @@ The current catalog is organized as:
         MANIFEST.md
 
 Start with [`patches/INDEX.md`](patches/INDEX.md). Only Linux entries listed in
-[`patches/kvm/builder-candidates.md`](patches/kvm/builder-candidates.md) can
-become CachyOS Kernel Manager inputs. QEMU and libvirt references target
+an active patch document can become CachyOS Kernel Manager inputs. Desktop,
+networking, and SuperIO documents explain why most hardware should remain
+in-tree, DKMS-managed, or userspace-only. QEMU and libvirt references target
 userspace, while `patches/excluded-stealth/` is a non-applyable quarantine.
 
 ## Applying a patch
@@ -44,10 +53,11 @@ Or with `git am` if the patch carries a proper mail header:
 Always verify the patch applies without fuzz and that the result builds
 cleanly before running the patched kernel.
 
-For Kernel Manager, use the remote `.patch` URLs in
-[`patches/kvm/builder-candidates.md`](patches/kvm/builder-candidates.md). Check
-whether each commit is already present in the selected kernel source first.
-Never add files or URLs from `patches/excluded-stealth/` to a build.
+For the board audio fix, use the remote `.patch` URL in
+[`patches/audio/README.md`](patches/audio/README.md). The KVM document contains
+upstream candidates, not a default desktop series. Check whether each commit is
+already present in the selected source first. Never add files or URLs from
+`patches/excluded-stealth/` to a build.
 
 ## License
 
