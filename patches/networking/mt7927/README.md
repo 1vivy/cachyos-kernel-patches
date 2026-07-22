@@ -1,6 +1,6 @@
 # MT7927 Wi-Fi
 
-**Runtime:** linux-cachyos 7.1.4-1  
+**Runtime:** linux-cachyos 7.1.4-1
 **Source:** linux-cachyos 7.1.4-2
 
 ---

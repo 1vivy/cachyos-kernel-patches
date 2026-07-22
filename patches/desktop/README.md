@@ -1,6 +1,6 @@
 # Desktop Baseline
 
-**Runtime:** linux-cachyos 7.1.4-1  
+**Runtime:** linux-cachyos 7.1.4-1
 **Source:** linux-cachyos 7.1.4-2
 
 The **only kernel patch being authored in this pass** is a separate, board-specific HDA audio fix tracked in `patches/audio/`. Every other component on this platform either ships in-tree, runs through DKMS, or lives in userspace.
